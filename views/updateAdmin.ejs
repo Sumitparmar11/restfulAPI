@@ -1,0 +1,99 @@
+<%- include ('./partials/header.ejs') %>
+
+    <div class="alert alert-dark mb-0" role="alert">
+        <h1>
+            <a href="/adminDashboard">
+                <i class="fas fa-angle-double-left"></i>
+                Admin Dashboard</a>
+        </h1>
+    </div>
+
+    <div class="alert alert-info mb-0 " role="alert">
+        <h1>
+            <span style="color:black;margin-right:1100px">
+                <i class="fa-solid fa-pen"></i> Update Admin</span>
+        </h1>
+    </div>
+    <div style="background-color: black;height:5px"></div>
+    <div class="container">
+        <div class="row">
+            <div class="text-primary">
+                <form method="post" id="update_admin" enctype="multipart/form-data">
+                    <div class="mb-3 col-md-6 mt-5">
+                        <input type="hidden" name="id" value="<%= admins._id %>">
+                        <br>
+                        <label for="name" class="form-label">Name</label>
+                        <input type="name" class="form-control" id="name" name="name" value="<%= admins.name %>"
+                            autofocus required>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label>Gender</label>
+                        <div class="form-control">
+                            <input type="radio" name="gender" id="gender" value="male" <%=admins.gender=='male'
+                                ? 'checked' : '' %> >Male
+                            &nbsp;&nbsp;&nbsp;
+                            <input type="radio" name="gender" id="gender" value="female" <%=admins.gender=='female'
+                                ? 'checked' : '' %>>Female
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-md-6">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="email" name="email" value="<%= admins.email %>">
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                            value="<%= admins.password %>">
+                    </div>
+                    <!-- <div class="col-md-6 mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <input type="hidden" name="statusCheck" id="statusCheck" value="<%= admins.status %>">
+                        <select class="form-control" id="status" name="status">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Unknwon">Unknwon</option>
+                        </select>
+                    </div> -->
+                    <div class="mb-3 col-md-6">
+                        <img src="/uploads/<%= admins.profileImage %>" alt="" style="width:50px">
+                        <label for="profileImage" class="form-label">Profile Image</label>
+                        <input type="file" class="form-control" id="profileImage" name="profileImage" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <%- include ('./partials/footer.ejs') %>
+        <script>
+            $(document).ready(function () {
+                var statChk = $('#statusCheck').val()
+                $("#status").val(statChk)   
+                
+                
+                $("#update_admin").submit(function(event){
+                    event.preventDefault();
+
+                    var adminData = new FormData(this)
+                   // for(let pair of adminData.entries()){
+                   //     console.log(pair[0] + ':' + pair[1]);
+                   // }
+
+                    var request = {
+                    url : `http://localhost:3000/api/admins/${adminData.get("id")}`,
+                    method : "PUT",
+                    data : adminData,
+                    processData : false, // prvent jquery from processing data
+                    contentType: false //prvent jquery from processing content type
+                    }
+
+                    $.ajax(request).done(function(response){
+                        alert("Data updated successfully")
+                        document.location = '/adminDashboard'
+                    })
+                })
+            })
+        </script>   

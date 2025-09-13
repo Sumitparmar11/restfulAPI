@@ -1,0 +1,100 @@
+<%- include ('./partials/header.ejs') %>
+
+    <div class="alert alert-dark mb-0" role="alert">
+        <h1>
+            <a href="/employeeDashboard">
+                <i class="fas fa-angle-double-left"></i>
+                Employee Dashboard</a>
+        </h1>
+    </div>
+
+    <div class="alert alert-info mb-0 " role="alert">
+        <h1>
+            <span style="color:black;margin-right:1100px">
+                <i class="fa-solid fa-pen"></i> Update Employee</span>
+        </h1>
+    </div>
+    <div style="background-color: black;height:5px"></div>
+    <div class="container">
+        <div class="row">
+            <div class="text-primary">
+                <form method="post" id="update_employee" enctype="multipart/form-data">
+                    <div class="mb-3 col-md-6 mt-5">
+                        <!-- <label for="">Employee id: <%= employee._id %></label> -->
+                         <input type="hidden" name="id" value="<%= employee._id %>">
+                        <br>
+                        <label for="name" class="form-label">Name</label>
+                        <input type="name" class="form-control" id="name" name="name" value="<%= employee.name %>" autofocus required>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label>Gender</label>
+                        <div class="form-control">
+                            <input type="radio" name="gender" id="gender" value="Male" <%= employee.gender == 'male' ? 'checked' : '' %> >Male
+                            &nbsp;&nbsp;&nbsp;
+                            <input type="radio" name="gender" id="gender" value="Female" <%= employee.gender == 'female' ? 'checked' : '' %>>Female
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-md-6">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="email" name="email" value="<%= employee.email %>">
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="text" class="form-control" id="password" name="password" value="<%= employee.password %>">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <input type="hidden" name="statuscheck" id="statuscheck" value="<%= employee.status %>">
+                        <select class="form-control" id="status" name="status">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Unknwon">Unknwon</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <img src="/uploads/<%= employee.profileImage %>" style="width:50px">
+                        <br>
+                        <label for="profileImage" class="form-label">Profile Image</label>
+                        <input type="file" class="form-control" id="profileImage" name="profileImage" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <%- include ('./partials/footer.ejs') %>
+    <script>
+        // getting status info -starts
+        $(document).ready(function(){
+            var staChk = $('#statuscheck').val()
+            $("#status").val(staChk)
+
+            // ends
+
+            $('#update_employee').submit(function(event){
+                event.preventDefault();
+
+                 var formData = new FormData(this)
+                // for(let pair of formData.entries()){
+                  //  console.log(pair[0] + ':' + pair[1])
+                // }
+
+            var request = {
+                    url : `http://localhost:3000/api/employees/${formData.get("id")}`,
+                    method : "PUT",
+                    data : formData,
+                    processData : false, // prvent jquery from processing data
+                    contentType: false //prvent jquery from processing content type
+                    }
+
+                    $.ajax(request).done(function(response){
+                      //  alert("Data updated successfully")
+                     // window.location.replace('/employeeDashboard') {Another method to redirect using ajax method}
+                      document.location = '/employeeDashboard'
+                    })
+            })
+        })
+    </script> 

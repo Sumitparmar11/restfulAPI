@@ -1,0 +1,22 @@
+<% for (var i=0;i<admins.length; i++) { %>
+
+<tr>
+    <td><%= i+1 %> </td>
+    <td><%= admins[i].name %></td>
+    <td><%= admins[i].gender %></td>
+    <td><%= admins[i].email %></td>
+    <td> <img src="/uploads/<%= admins[i].profileImage %>" style="width:50px;" />
+    </td>
+    <td style="text-align: center;">
+        <a href="/updateAdmin?id=<%= admins[i]._id %>" class="btn border-shadow update">
+            <span class="text-gradient" style="color:blue">
+                <i class="fa-solid fa-pen"></i> Update</span>
+        </a>
+
+        <a class="btn border-shadow delete" data-id =<%= admins[i]._id %>>
+            <span class="text-gradient" style="color:red">
+                <i class="fa-solid fa-trash"></i> Delete</span>
+        </a>
+    </td>
+</tr>
+<% } %>

@@ -1,0 +1,72 @@
+<%- include ('./partials/header.ejs') %>
+    <style>
+        body.light {
+            background-color: bisque;
+            color: navy;
+        }
+
+        body.dark {
+            background-color: darkslateblue;
+            color: beige;
+        }
+
+        .welcome {
+            color: greenyellow;
+            font-size: 20px;
+        }
+    </style>
+    <% if(welcomeMsg) { %>
+        <div class="welcome">
+            <%= welcomeMsg %>
+        </div>
+        <% } %>
+            <!-- <p class="theme"><%= theme %></p> -->
+
+            <body class="<%= theme %>">
+
+                <div class="alert alert-primary" role="alert">
+                    <!-- A simple primary alert—check it out! -->
+                    <h1>
+                        <span style="color:black"><i class="fa-solid fa-users" area-hidden="true"></i></span>
+                        Manage Admin Dashboard
+                        <span style="margin-left: 700px;">
+                            <a href="/logout" style="color:black">Logout <i class="fas fa-sign-out"></i></a>
+                        </span>
+                    </h1>
+                </div>
+                <div>
+                    <a href="/addAdmin" class="btn btn-primary mt-2 mb-2" style="margin-left: 25px;">Add New admin</a>
+                    <!-- <a href="/updateEmployee" class="btn btn-primary mt-2 mb-2" style="margin-left: 25px;">update Employee</a> -->
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <table id="adminDash" class="display">
+                            <thead>
+                                <tr>
+                                    <th>Sr.No.</th>
+                                    <th>Name</th>
+                                    <th>Gender</th>
+                                    <th>Email</th>
+                                    <th>Image</th>
+                                    <th style="text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <%- include ('./partials/showAdmins.ejs') %>
+                            </tbody>
+                            <table>
+                    </div>
+                </div>
+                <br /><br />
+                <div class="alert alert-success" role="alert">
+                    <h1>
+                        <a href="/employeeDashboard">Manage Employee</a>
+                    </h1>
+                </div>
+            </body>
+            <%- include ('./partials/footer.ejs') %>
+                <script>
+                    $(document).ready(function () {
+                        new DataTable('#adminDash');
+                    });
+                </script>
